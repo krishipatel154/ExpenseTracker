@@ -7,6 +7,7 @@ A small income and expense tracker built with React, Tailwind CSS, FastAPI, and 
 - Record income and expenses with a date, category, amount, and optional description.
 - View, search, and filter transaction history.
 - Choose a month to see its income, expenses, balance (income minus expenses), and transaction history.
+- Manage bank, cash, and other accounts with starting balances and account-specific transactions.
 - Delete a transaction.
 
 ## Database choice
@@ -51,3 +52,9 @@ VITE_API_URL=http://localhost:8000
 5. Add `VITE_API_URL` to the static site environment, set to the deployed backend URL (for example, `https://your-api.onrender.com`). Redeploy the frontend after adding it.
 
 The API creates its initial table when it starts. For a public production app, add authentication before storing personal financial records.
+
+## Accounts and balances
+
+The app creates Bank and Cash accounts with zero starting balances. Edit each account to enter the balance you already have (for example, Bank ₹5,000 and Cash ₹2,000). When adding income or an expense, select the account it belongs to. The account's current balance is its starting balance plus its recorded income minus its recorded expenses. The monthly summary only includes transactions dated in the selected month; account balances include all recorded transactions.
+
+Accounts with transactions cannot be removed until those transactions are deleted. If upgrading an existing database from the first app version, its previous entries are kept and assigned to Bank.
